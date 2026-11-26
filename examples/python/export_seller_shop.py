@@ -14,7 +14,7 @@ from decimal import Decimal
 from apify_client import ApifyClient
 
 ACTOR = "maksim_lazouski/xianyu-goofish-item-seller-scraper"
-COLUMNS = ["seller_id", "seller_name", "item_id", "title", "price", "currency", "want_count", "url", "image"]
+COLUMNS = ["seller_id", "seller_name", "item_id", "title", "price", "currency", "price_usd", "want_count", "url", "image"]
 
 
 def main():
@@ -22,13 +22,13 @@ def main():
     sys.stderr.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Export Xianyu seller shops to CSV.")
     parser.add_argument("sellers", nargs="+", help="seller links or ids")
-    parser.add_argument("--max-items", type=int, default=60, help="items per seller, 0 to 240 (default 60)")
+    parser.add_argument("--max-items", type=int, default=60, help="items per seller, 0 to 1000 (default 60)")
     parser.add_argument("--out", default="shop.csv", help="CSV file to write (default shop.csv)")
     parser.add_argument("--max-usd", type=Decimal, default=Decimal("1"),
                         help="the run stops when it has cost this much (default 1)")
     args = parser.parse_args()
-    if not 0 <= args.max_items <= 240:
-        parser.error("--max-items must be between 0 and 240")
+    if not 0 <= args.max_items <= 1000:
+        parser.error("--max-items must be between 0 and 1000")
 
     token = os.environ.get("APIFY_TOKEN")
     if not token:

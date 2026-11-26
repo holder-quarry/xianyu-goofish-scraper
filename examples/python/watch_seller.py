@@ -1,6 +1,6 @@
 """Watch Xianyu (闲鱼 / Goofish) shops: print only what is new, changed or gone since the last run.
 
-    python watch_seller.py SELLER [SELLER ...] --name my-shops [--max-items 240]
+    python watch_seller.py SELLER [SELLER ...] --name my-shops [--max-items 1000]
 
 Run it on a schedule, for example once a day from cron or Windows Task Scheduler, always with the same
 --name. The first run returns every item; later runs return only:
@@ -8,7 +8,8 @@ Run it on a schedule, for example once a day from cron or Windows Task Scheduler
   changed  a new price or title (the old values are in "previous")
   removed  an item that left a seller's list (free)
 Rows that did not change are not stored and not charged. Set --max-items to at least the shop's item count
-(max 240), or removed items past it are not reported.
+(max 1000), or removed items past it are not reported. The first run stores every item (about $0.50 per
+1,000), so raise --max-usd when you watch many shops.
 Set APIFY_TOKEN first (Apify Console > Settings > API & Integrations).
 """
 import argparse
@@ -27,12 +28,12 @@ def main():
     parser = argparse.ArgumentParser(description="Watch Xianyu shops for changes.")
     parser.add_argument("sellers", nargs="+", help="seller links or ids")
     parser.add_argument("--name", required=True, help="watch list name; use the same one every run")
-    parser.add_argument("--max-items", type=int, default=240, help="items per seller, up to 240 (default 240)")
+    parser.add_argument("--max-items", type=int, default=1000, help="items per seller, up to 1000 (default 1000)")
     parser.add_argument("--max-usd", type=Decimal, default=Decimal("1"),
                         help="the run stops when it has cost this much (default 1)")
     args = parser.parse_args()
-    if not 0 <= args.max_items <= 240:
-        parser.error("--max-items must be between 0 and 240")
+    if not 0 <= args.max_items <= 1000:
+        parser.error("--max-items must be between 0 and 1000")
 
     token = os.environ.get("APIFY_TOKEN")
     if not token:

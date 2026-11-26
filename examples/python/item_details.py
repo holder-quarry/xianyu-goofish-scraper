@@ -3,7 +3,8 @@
     python item_details.py ITEM [ITEM ...] [--similar] [--out items.jsonl]
 
 ITEM is an item link such as https://www.goofish.com/item?id=865667935044, or just the id.
-Add --similar to also get up to 30 similar items Xianyu shows under each item.
+Add --similar to also ask for the similar items under each item. Since 23 November 2026 Xianyu shows them
+only to logged-in users, so for now the run leaves them out (and charges nothing for them).
 Set APIFY_TOKEN first (Apify Console > Settings > API & Integrations).
 """
 import argparse
@@ -22,7 +23,7 @@ def main():
     sys.stderr.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Get full Xianyu item rows.")
     parser.add_argument("items", nargs="+", help="item links or ids")
-    parser.add_argument("--similar", action="store_true", help="also get the similar items of each item")
+    parser.add_argument("--similar", action="store_true", help="also ask for the similar items of each item (paused, see above)")
     parser.add_argument("--out", default="items.jsonl", help="JSON lines file to write (default items.jsonl)")
     parser.add_argument("--max-usd", type=Decimal, default=Decimal("1"),
                         help="the run stops when it has cost this much (default 1)")
